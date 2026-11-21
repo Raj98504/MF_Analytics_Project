@@ -1,0 +1,74 @@
+ DATA QUALITY SUMMARY
+
+  Bluestock – Mutual Fund Analytics Project
+
+ Day 1: Project Setup and Data Ingestion
+
+1. Dataset Ingestion
+
+As part of the initial project setup, I loaded all 10 provided CSV datasets using Pandas. I checked the shape of each dataset, its column names, data types and the first five records to understand the data.
+A total of 87,533 records were loaded successfully.
+
+2. Missing Values
+
+During the initial data check, I found 12 missing values in the `yoy_growth_pct` column of `monthly_sip_inflows.csv`.
+The latest five-scheme NAV dataset did not contain any missing values.
+
+3. Duplicate Records
+
+I used Pandas to identify and remove duplicate records in the NAV dataset. The cleaning script also handles missing values and removes records with zero or negative NAV values.
+The exact number of duplicate records removed was not separately recorded.
+
+4. NAV Data Cleaning
+
+I fetched NAV data for the five schemes using the codes provided in the assignment.
+
+- Original NAV records: 17,300
+- Records after cleaning: 17,299
+- Records removed during cleaning: 1
+
+The cleaning process completed successfully, and the cleaned data was saved in the `data/processed/` folder.
+
+5. Scheme-Code Mismatches
+
+While fetching NAV data through the MFapi, I noticed that some scheme codes returned names different from the fund names mentioned in the assignment.
+
+The results were:
+
+- *119551:* Aditya Birla Sun Life Banking & PSU Debt Fund
+- *120503:* Axis ELSS Tax Saver Fund
+- *118632:* Nippon India Large Cap Fund
+- *119092:* HDFC Money Market Fund
+- *120841:* Quant Mid Cap Fund
+
+Out of the five schemes, only Nippon India Large Cap matched the intended fund.
+I kept the original codes as provided in the assignment and recorded these differences instead of replacing them with other codes.
+
+6. Live NAV Fetching
+
+I also tested the live NAV API using the code provided in the assignment.
+
+- API code: `125497`
+- Expected fund: HDFC Top 100 Direct
+- Fund name returned by the API: SBI Small Cap Fund – Direct Plan – Growth
+- Total NAV records fetched: 3,211
+
+The API returned a different scheme name, so I have mentioned this issue for reference.
+
+7. Fund Master and AMFI Code Validation
+
+I explored the Fund Master dataset and checked its AMFI codes against the NAV History dataset.
+The validation results were:
+
+- Total Fund Master codes: 40
+- Total NAV History codes: 40
+- Valid codes: 40
+- Missing codes: 0
+
+All 40 AMFI codes from the Fund Master dataset were found in the NAV History dataset.
+
+8. Overall Summary
+
+The initial project setup and data ingestion work was completed successfully. All 10 original datasets were loaded and inspected, and the required Python scripts for data ingestion, NAV fetching, Fund Master analysis, AMFI validation and data cleaning were executed.
+
+Some differences were found between the scheme names provided in the assignment and the namesreturned by the MFapi. These issues have been recorded so they can be considered during the next stages of the project.
